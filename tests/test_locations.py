@@ -10,7 +10,7 @@ from typing import Any
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from aiohttp.web import Request
+from aiohttp.web import BaseRequest
 from aresponses import Response, ResponsesMockServer
 
 from odp_amsterdam import (
@@ -48,7 +48,7 @@ async def test_paginated_locations(aresponses: ResponsesMockServer) -> None:
     responses = [page(["001", "002"], 3), page(["003"], 3, 2), page(["001"], 3, size=1)]
     queries = []
 
-    async def handler(request: Request) -> Response:
+    async def handler(request: BaseRequest) -> Response:
         assert request.headers["Accept-Crs"] == "EPSG:4326"
         assert request.headers["Accept"] == "application/hal+json"
         assert request.headers["User-Agent"].startswith("PythonODPAmsterdam/")
